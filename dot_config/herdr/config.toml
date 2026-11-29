@@ -1,3 +1,4 @@
+onboarding = false
 # Mirrors the Omarchy tmux config in config/tmux/tmux.conf
 # tmux session -> herdr workspace, tmux window -> herdr tab, tmux pane -> herdr pane
 
@@ -8,7 +9,8 @@ name = "terminal"
 [theme.custom]
 # The active tab is drawn as panel_bg text on an accent background, so panel_bg
 # has to be dark for it to read - same colors as status-left's "#[fg=black,bg=blue]"
-panel_bg = "black"
+panel_bg = "reset"
+surface_dim = "black"
 selection_bg = "#585b70"
 
 [terminal]
@@ -33,9 +35,9 @@ close_pane = ["prefix+x", "alt+esc"]
 last_pane = ["prefix+;", "prefix+space"]
 zoom = "alt+m"
 
-focus_pane_left = ["ctrl+alt+left", "alt+h"]
-focus_pane_down = ["ctrl+alt+down", "alt+j"]
-focus_pane_up = ["ctrl+alt+up", "alt+k"]
+focus_pane_left = ["alt+h"]
+focus_pane_down = ["alt+j"]
+focus_pane_up = ["alt+k"]
 focus_pane_right = ["ctrl+alt+right", "alt+l"]
 
 resize_mode = ["prefix+]"]
@@ -50,27 +52,29 @@ resize_pane_right = "ctrl+alt+shift+right"
 rename_pane = "prefix+shift+o"
 
 # Windows -> tabs
-new_tab = "prefix+c"
+new_tab = "prefix+n"
 rename_tab = "prefix+r"
 close_tab = "prefix+k"
 switch_tab = ["prefix+1..9", "alt+1..9"]
-previous_tab = ["prefix+p", "alt+left"]
-next_tab = ["prefix+n", "alt+right"]
+previous_tab = ["alt+left"]
+next_tab = ["alt+right"]
 
 # Like swap-window -t -1/+1 on M-S-Left/Right
 move_tab_previous = "alt+shift+left"
 move_tab_next = "alt+shift+right"
 
 # Sessions -> workspaces
-new_workspace = "prefix+shift+c"
+new_workspace = "prefix+shift+n"
 rename_workspace = "prefix+shift+r"
 close_workspace = "prefix+shift+k"
-previous_workspace = ["prefix+shift+p", "alt+up"]
-next_workspace = ["prefix+shift+n", "alt+down"]
+previous_workspace = ["alt+up"]
+next_workspace = ["alt+down"]
 
 # Shane customisations
-navigate_workspace_down = "j"
-navigate_workspace_up = "k"
+# navigate_workspace_down = "j"
+# navigate_workspace_up = "k"
+ next_agent = "ctrl+alt+down"
+previous_agent = "ctrl+alt+up"
 
 [ui]
 accent = "blue"
