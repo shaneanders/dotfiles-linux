@@ -68,12 +68,16 @@ hl.config({
         -- Prevents the cursor from warping to window centers on focus changes
         no_warps = true,
   },
-  hl.device({
-    name = "apple-spi-trackpad",
-    sensitivity = -0.2,
-  }),
-  hl.device({
-    name = "apple-spi-keyboard",
-    kb_options = "shift:both_capslock_cancel,caps:escape",
-  }),
 })
+
+-- MacBook trackpad.
+hl.device({
+  name = "apple-spi-trackpad",
+  sensitivity = -0.2,
+})
+
+-- VM keyboards (Try Omarchy under QEMU on macOS): no Alt/Win swap here.
+-- These devices only exist inside the VM, so other machines are unaffected.
+for _, name in ipairs({ "qemu-virtio-keyboard", "qemu-qemu-usb-keyboard" }) do
+  hl.device({ name = name, kb_options = "shift:both_capslock_cancel,caps:escape" })
+end
