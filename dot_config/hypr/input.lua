@@ -57,11 +57,25 @@
 -- hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })
 -- hl.gesture({ fingers = 3, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ direction = "r" })) end })
 
+-- Detect Try Omarchy (the QEMU guest on macOS) from what the image ships,
+-- not the hostname: the try-omarchy package's files, or the image's builder.
+local function file_contains(path, needle)
+  local f = io.open(path, "r")
+  if not f then return false end
+  local content = f:read("*a") or ""
+  f:close()
+  return needle == nil or content:find(needle, 1, true) ~= nil
+end
+
+local is_try_omarchy = file_contains("/usr/lib/try-omarchy/guest-status")
+  or file_contains("/var/lib/omarchy/image/target.booted", "builder=try-omarchy")
+
 hl.config({
   input = {
     kb_layout = "us",
     kb_options = "shift:both_capslock_cancel,caps:escape,altwin:swap_alt_win",
-    natural_scroll = true,
+    -- Natural scroll everywhere except Try Omarchy.
+    natural_scroll = not is_try_omarchy,
     sensitivity = -0.8,
   },
   cursor = {
