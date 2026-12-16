@@ -74,6 +74,42 @@ end
 o.bind("CTRL + A", "Line start (Home)", line_nav("HOME", "A"))
 o.bind("CTRL + E", "Line end (End)", line_nav("END", "E"))
 
+-- Remaining macOS-style text/browser shortcuts (mirrors ~/mappings.toml).
+-- With altwin:swap_alt_win, Command = SUPER and Option = ALT here.
+
+-- Send a list of { mods, key } chords one after another.
+local function send_seq(chords)
+  for i, chord in ipairs(chords) do
+    hl.timer(function() send_once(chord[1], chord[2]) end, { timeout = 1 + (i - 1) * 80, type = "oneshot" })
+  end
+end
+
+-- Option + Backspace: delete word (terminals already do this with Alt + Backspace).
+o.bind("ALT + BACKSPACE", "Delete word", function()
+  if active_is_terminal() then
+    send_once("ALT", "BACKSPACE")
+  else
+    send_once("CTRL", "BACKSPACE")
+  end
+end)
+
+-- Command + Backspace: delete to start of line (Ctrl + U in terminals).
+o.bind("SUPER + BACKSPACE", "Delete to line start", function()
+  if active_is_terminal() then
+    send_once("CTRL", "U")
+  else
+    send_seq({ { "SHIFT", "HOME" }, { "", "BACKSPACE" } })
+  end
+end)
+
+-- Command + Shift + { / }: previous / next tab.
+o.bind("SUPER + SHIFT + BRACKETLEFT", "Previous tab", function() send_once("CTRL", "PAGE_UP") end)
+o.bind("SUPER + SHIFT + BRACKETRIGHT", "Next tab", function() send_once("CTRL", "PAGE_DOWN") end)
+
+-- Command + [ / ]: back / forward.
+o.bind("SUPER + BRACKETLEFT", "Back", function() send_once("ALT", "LEFT") end)
+o.bind("SUPER + BRACKETRIGHT", "Forward", function() send_once("ALT", "RIGHT") end)
+
 local omacast_file = io.open(os.getenv("HOME") .. "/.config/hypr/omacast.lua", "r")
 if omacast_file then
   omacast_file:close()
