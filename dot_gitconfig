@@ -5,3 +5,6 @@
   #side-by-side = true
 [init]
 	defaultBranch = main
+[user]
+	email = shane@reactivate.cx
+	name = Shane Anderson
