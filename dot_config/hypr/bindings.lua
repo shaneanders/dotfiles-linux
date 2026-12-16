@@ -43,6 +43,37 @@ o.bind("SUPER + ALT + F", "Full screen", hl.dsp.window.fullscreen({ mode = "full
 hl.unbind("SUPER + BACKSPACE")
 o.bind("SUPER + DELETE", "Toggle window transparency", "omarchy-hyprland-window-transparency-toggle")
 
+-- Emacs/macOS-style line navigation: Ctrl+A -> Home, Ctrl+E -> End.
+-- Terminals get the original Ctrl+A / Ctrl+E (shells and tmux handle them).
+-- Select all stays on SUPER + A (Omarchy default, sends Ctrl+A).
+local function send_once(mods, key)
+  hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
+  hl.timer(function()
+    hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
+  end, { timeout = 50, type = "oneshot" })
+end
+
+local function active_is_terminal()
+  local window = hl.get_active_window()
+  for _, tag in ipairs((window and window.tags) or {}) do
+    if tag:gsub("%*$", "") == "terminal" then return true end
+  end
+  return false
+end
+
+local function line_nav(key, passthrough)
+  return function()
+    if active_is_terminal() then
+      send_once("CTRL", passthrough)
+    else
+      send_once("", key)
+    end
+  end
+end
+
+o.bind("CTRL + A", "Line start (Home)", line_nav("HOME", "A"))
+o.bind("CTRL + E", "Line end (End)", line_nav("END", "E"))
+
 local omacast_file = io.open(os.getenv("HOME") .. "/.config/hypr/omacast.lua", "r")
 if omacast_file then
   omacast_file:close()
